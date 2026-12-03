@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Member &amp; Board Registration Form</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+    .field-card {
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .field-card:focus-within {
+      border-color: #2563eb;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+    }
+    .field-card.has-error {
+      border-color: #dc2626;
+      box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.08);
+    }
+    .option-pill input:checked + span {
+      background-color: #eff6ff;
+      border-color: #2563eb;
+      color: #1d4ed8;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen antialiased">
+
+  <!-- Top Progress Bar -->
+  <div class="sticky top-0 z-30 bg-white/90 backdrop-blur border-b border-slate-200">
+    <div class="max-w-2xl mx-auto px-4 py-3 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-8 h-8 rounded-lg bg-blue-600 text-white flex items-center justify-center shrink-0">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+          </svg>
+        </div>
+        <span class="text-sm font-semibold text-slate-800 truncate">Registration Form</span>
+      </div>
+      <div class="flex items-center gap-3 shrink-0">
+        <span id="progressText" class="text-xs font-medium text-slate-500">0 / 14 required</span>
+        <div class="w-24 sm:w-32 h-2 bg-slate-200 rounded-full overflow-hidden">
+          <div id="progressBar" class="h-full bg-blue-600 rounded-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Container -->
+  <main class="max-w-2xl mx-auto px-4 py-8 sm:py-10">
+    <!-- Header Card -->
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden mb-5">
+      <div class="h-2.5 bg-gradient-to-r from-blue-600 via-indigo-600 to-blue-500"></div>
+      <div class="p-6 sm:p-8">
+        <h1 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">Member &amp; Board Registration</h1>
+        <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+          Please fill out all required fields accurately. Your details will be used for official IDs, certificates, T-shirt sizing, and board announcements.
+        </p>
+        <div class="mt-4 pt-4 border-t border-slate-100 flex items-center gap-2 text-xs text-red-600 font-medium">
+          <span>*</span>
+          <span>Indicates required question</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Form -->
+    <form id="registrationForm" novalidate class="space-y-4">
+
+      <!-- 1. Full Name -->
+      <div class="field-card bg-white rounded-xl border border-slate-200 p-5 sm:p-6 shadow-sm" data-field="fullName">
+        <label for="fullName" class="block text-sm font-semibold text-slate-900">
+          Full Name (in English - 3 parts) <span class="text-red-600">*</span>
+        </label>
+        <p class="mt-1 text-xs text-slate-500">As you want it to appear on certificates &amp; IDs.</p>
+        <input
+          type="text"
+          id="fullName"
+          name="fullName"
+          required
+          placeholder="e.g., Mohamed Hany Ahmed"
+          class="mt-3 w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:border-blue-600 focus:outline-none"
+        />
+        <p class="error-msg hidden mt-2 text-xs text-red-600 font-medium"></p>
+      </div>
+
+      <!-- 2. Phone Number (WhatsApp) -->
+      <div class="field-card bg-white rounded-xl border border-slate-200 p-5 sm:p-6 shadow-sm" data-field="phone">
+        <label for="phone" class="block text-sm font-semibold text-slate-900">
+          Phone Number (WhatsApp) <span class="text-red-600">*</span>
+        </label>
+        <input
+          type="tel"
+          id="phone"
+          name="phone"
+          required
+          placeholder="e.g., +20 10 1234 5678"
+          class="mt-3 w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:border-blue-600 focus:outline-none"
+        />
+        <p class="error-msg hidden mt-2 text-xs text-red-600 font-medium"></p>
+      </div>
+
+      <!-- 3. Personal Email Address -->
+      <div class="field-card bg-white rounded-xl border border-slate-200 p-5 sm:p-6 shadow-sm" data-field="personalEmail">
+        <label for="personalEmail" class="block text-sm font-semibold text-slate-900">
+          Personal Email Address <span class="text-red-600">*</span>
+        </label>
+        <input
+          type="email"
+          id="personalEmail"
+          name="personalEmail"
+          required
+          placeholder="e.g., name@gmail.com"
+          class="mt-3 w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:border-blue-600 focus:outline-none"
+        />
+        <p class="error-msg hidden mt-2 text-xs text-red-600 font-medium"></p>
+      </div>
+
+      <!-- 4. University Email -->
+      <div class="field-card bg-white rounded-xl border border-slate-200 p-5 sm:p-6 shadow-sm" data-field="universityEmail">
+        <label for="universityEmail" class="block text-sm font-semibold text-slate-900">
+          University Email <span class="text-red-600">*</span>
+        </label>
+        <input
+          type="email"
+          id="universityEmail"
+          name="universityEmail"
+          required
+          placeholder="e.g., name@university.edu.eg"
+          class="mt-3 w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:border-blue-600 focus:outline-none"
+        />
+        <p class="error-msg hidden mt-2 text-xs text-red-600 font-medium"></p>
+      </div>
+
+      <!-- 5. University -->
+      <div class="field-card bg-white rounded-xl border border-slate-200 p-5 sm:p-6 shadow-sm" data-field="university">
+        <label for="university" class="block text-sm font-semibold text-slate-900">
+          University <span class="text-red-600">*</span>
+        </label>
+        <input
+          type="text"
+          id="university"
+          name="university"
+          required
+          placeholder="Enter your university name"
+          class="mt-3 w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:border-blue-600 focus:outline-none"
+        />
+        <p class="error-msg hidden mt-2 text-xs text-red-600 font-medium"></p>
+      </div>
+
+      <!-- 6. Faculty -->
+      <div class="field-card bg-white rounded-xl border border-slate-200 p-5 sm:p-6 shadow-sm" data-field="faculty">
+        <label for="faculty" class="block text-sm font-semibold text-slate-900">
+          Faculty <span class="text-red-600">*</span>
+        </label>
+        <input
+          type="text"
+          id="faculty"
+          name="faculty"
+          required
+          placeholder="e.g., Faculty of Computers and Information"
+          class="mt-3 w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:border-blue-600 focus:outline-none"
+        />
+        <p class="error-msg hidden mt-2 text-xs text-red-600 font-medium"></p>
+      </div>
+
+      <!-- 7. Department / Major -->
+      <div class="field-card bg-white rounded-xl border border-slate-200 p-5 sm:p-6 shadow-sm" data-field="department">
+        <label for="department" class="block text-sm font-semibold text-slate-900">
+          Department / Major <span class="text-red-600">*</span>
+        </label>
+        <input
+          type="text"
+          id="department"
+          name="department"
+          required
+          placeholder="e.g., Computer Science"
+          class="mt-3 w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:border-blue-600 focus:outline-none"
+        />
+        <p class="error-msg hidden mt-2 text-xs text-red-600 font-medium"></p>
+      </div>
+
+      <!-- 8. Academic Year (Multiple choice) -->
+      <div class="field-card bg-white rounded-xl border border-slate-200 p-5 sm:p-6 shadow-sm" data-field="academicYear">
+        <span class="block text-sm font-semibold text-slate-900">
+          Academic Year <span class="text-red-600">*</span>
+        </span>
+        <div class="mt-3 grid grid-cols-2 sm:grid-cols-3 gap-2.5" role="radiogroup" aria-label="Academic Year">
+          <label class="option-pill cursor-pointer">
+            <input type="radio" name="academicYear" value="1st Year" class="sr-only" required />
+            <span class="flex items-center justify-center rounded-lg border border-slate-300 px-3 py-2.5 text-sm text-slate-700 hover:bg-slate-50 transition-colors">1st Year</span>
+          </label>
+          <label class="option-pill cursor-pointer">
+            <input type="radio" name="academicYear" value="2nd Year" class="sr-only" />
+            <span class="flex items-center justify-center rounded-lg border border-slate-300 px-3 py-2.5 text-sm text-slate-700 hover:bg-slate-50 transition-colors">2nd Year</span>
+          </label>
+          <label class="option-pill cursor-pointer">
+            <input type="radio" name="academicYear" value="3rd Year" class="sr-only" />
+            <span class="flex items-center justify-center rounded-lg border border-slate-300 px-3 py-2.5 text-sm text-slate-700 hover:bg-slate-50 transition-colors">3rd Year</span>
+          </label>
+          <label class="option-pill cursor-pointer">
+            <input type="radio" name="academicYear" value="4th Year" class="sr-only" />
+            <span class="flex items-center justify-center rounded-lg border border-slate-300 px-3 py-2.5 text-sm text-slate-700 hover:bg-slate-50 transition-colors">4th Year</span>
+          </label>
+          <label class="option-pill cursor-pointer">
+            <input type="radio" name="academicYear" value="5th Year" class="sr-only" />
+            <span class="flex items-center justify-center rounded-lg border border-slate-300 px-3 py-2.5 text-sm text-slate-700 hover:bg-slate-50 transition-colors">5th Year</span>
+          </label>
+          <label class="option-pill cursor-pointer">
+            <input type="radio" name="academicYear" value="Graduate" class="sr-only" />
+            <span class="flex items-center justify-center rounded-lg border border-slate-300 px-3 py-2.5 text-sm text-slate-700 hover:bg-slate-50 transition-colors">Graduate</span>
+          </label>
+        </div>
+        <p class="error-msg hidden mt-2 text-xs text-red-600 font-medium"></p>
+      </div>
+
+      <!-- 9. University ID -->
+      <div class="field-card bg-white rounded-xl border border-slate-200 p-5 sm:p-6 shadow-sm" data-field="universityId">
+        <label for="universityId" class="block text-sm font-semibold text-slate-900">
+          University ID <span class="text-red-600">*</span>
+        </label>
+        <input
+          type="text"
+          id="universityId"
+          name="universityId"
+          required
+          placeholder="Enter your university ID number"
+          class="mt-3 w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:border-blue-600 focus:outline-none"
+        />
+        <p class="error-msg hidden mt-2 text-xs text-red-600 font-medium"></p>
+      </div>
+
+      <!-- 10. Position & Committee -->
+      <div class="field-card bg-white rounded-xl border border-slate-200 p-5 sm:p-6 shadow-sm" data-field="positionCommittee">
+        <label for="positionCommittee" class="block text-sm font-semibold text-slate-900">
+          Position &amp; Committee <span class="text-red-600">*</span>
+        </label>
+        <input
+          type="text"
+          id="positionCommittee"
+          name="positionCommittee"
+          required
+          placeholder="e.g., Head of Technical Committee"
+          class="mt-3 w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:border-blue-600 focus:outline-none"
+        />
+        <p class="error-msg hidden mt-2 text-xs text-red-600 font-medium"></p>
+      </div>
+
+      <!-- 11. T-shirt Size (Multiple choice) -->
+      <div class="field-card bg-white rounded-xl border border-slate-200 p-5 sm:p-6 shadow-sm" data-field="tshirtSize">
+        <span class="block text-sm font-semibold text-slate-900">
+          T-shirt Size <span class="text-red-600">*</span>
+        </span>
+        <div class="mt-3 flex flex-wrap gap-2.5" role="radiogroup" aria-label="T-shirt Size">
+          <label class="option-pill cursor-pointer flex-1 min-w-[3.5rem]">
+            <input type="radio" name="tshirtSize" value="XS" class="sr-only" required />
+            <span class="flex items-center justify-center rounded-lg border border-slate-300 px-3 py-2.5 text-sm text-slate-700 hover:bg-slate-50 transition-colors">XS</span>
+          </label>
+          <label class="option-pill cursor-pointer flex-1 min-w-[3.5rem]">
+            <input type="radio" name="tshirtSize" value="S" class="sr-only" />
+            <span class="flex items-center justify-center rounded-lg border border-slate-300 px-3 py-2.5 text-sm text-slate-700 hover:bg-slate-50 transition-colors">S</span>
+          </label>
+          <label class="option-pill cursor-pointer flex-1 min-w-[3.5rem]">
+            <input type="radio" name="tshirtSize" value="M" class="sr-only" />
+            <span class="flex items-center justify-center rounded-lg border border-slate-300 px-3 py-2.5 text-sm text-slate-700 hover:bg-slate-50 transition-colors">M</span>
+          </label>
+          <label class="option-pill cursor-pointer flex-1 min-w-[3.5rem]">
+            <input type="radio" name="tshirtSize" value="L" class="sr-only" />
+            <span class="flex items-center justify-center rounded-lg border border-slate-300 px-3 py-2.5 text-sm text-slate-700 hover:bg-slate-50 transition-colors">L</span>
+          </label>
+          <label class="option-pill cursor-pointer flex-1 min-w-[3.5rem]">
+            <input type="radio" name="tshirtSize" value="XL" class="sr-only" />
+            <span class="flex items-center justify-center rounded-lg border border-slate-300 px-3 py-2.5 text-sm text-slate-700 hover:bg-slate-50 transition-colors">XL</span>
+          </label>
+          <label class="option-pill cursor-pointer flex-1 min-w-[3.5rem]">
+            <input type="radio" name="tshirtSize" value="2XL" class="sr-only" />
+            <span class="flex items-center justify-center rounded-lg border border-slate-300 px-3 py-2.5 text-sm text-slate-700 hover:bg-slate-50 transition-colors">2XL</span>
+          </label>
+          <label class="option-pill cursor-pointer flex-1 min-w-[3.5rem]">
+            <input type="radio" name="tshirtSize" value="3XL" class="sr-only" />
+            <span class="flex items-center justify-center rounded-lg border border-slate-300 px-3 py-2.5 text-sm text-slate-700 hover:bg-slate-50 transition-colors">3XL</span>
+          </label>
+        </div>
+        <p class="error-msg hidden mt-2 text-xs text-red-600 font-medium"></p>
+      </div>
+
+      <!-- 12. LinkedIn Profile URL -->
+      <div class="field-card bg-white rounded-xl border border-slate-200 p-5 sm:p-6 shadow-sm" data-field="linkedinUrl">
+        <label for="linkedinUrl" class="block text-sm font-semibold text-slate-900">
+          LinkedIn Profile URL <span class="text-red-600">*</span>
+        </label>
+        <input
+          type="url"
+          id="linkedinUrl"
+          name="linkedinUrl"
+          required
+          placeholder="https://www.linkedin.com/in/username"
+          class="mt-3 w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:border-blue-600 focus:outline-none"
+        />
+        <p class="error-msg hidden mt-2 text-xs text-red-600 font-medium"></p>
+      </div>
+
+      <!-- 13. Facebook Profile URL -->
+      <div class="field-card bg-white rounded-xl border border-slate-200 p-5 sm:p-6 shadow-sm" data-field="facebookUrl">
+        <label for="facebookUrl" class="block text-sm font-semibold text-slate-900">
+          Facebook Profile URL <span class="text-red-600">*</span>
+        </label>
+        <input
+          type="url"
+          id="facebookUrl"
+          name="facebookUrl"
+          required
+          placeholder="https://www.facebook.com/username"
+          class="mt-3 w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:border-blue-600 focus:outline-none"
+        />
+        <p class="error-msg hidden mt-2 text-xs text-red-600 font-medium"></p>
+      </div>
+
+      <!-- 14. Instagram Profile URL (Optional) -->
+      <div class="field-card bg-white rounded-xl border border-slate-200 p-5 sm:p-6 shadow-sm" data-field="instagramUrl">
+        <label for="instagramUrl" class="block text-sm font-semibold text-slate-900">
+          Instagram Profile URL <span class="ml-1.5 text-xs font-normal text-slate-500">(Optional)</span>
+        </label>
+        <input
+          type="url"
+          id="instagramUrl"
+          name="instagramUrl"
+          placeholder="https://www.instagram.com/username"
+          class="mt-3 w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:border-blue-600 focus:outline-none"
+        />
+        <p class="error-msg hidden mt-2 text-xs text-red-600 font-medium"></p>
+      </div>
+
+      <!-- 15. Official Photo (File upload) -->
+      <div class="field-card bg-white rounded-xl border border-slate-200 p-5 sm:p-6 shadow-sm" data-field="officialPhoto">
+        <label for="officialPhoto" class="block text-sm font-semibold text-slate-900">
+          Official Photo (for IDs &amp; Board Reveal) <span class="text-red-600">*</span>
+        </label>
+        <p class="mt-1 text-xs text-slate-500">High-quality personal photo with a clear background.</p>
+
+        <div id="dropZone" class="mt-3 border-2 border-dashed border-slate-300 rounded-xl p-6 text-center hover:border-blue-500 hover:bg-blue-50/40 transition-colors cursor-pointer">
+          <input type="file" id="officialPhoto" name="officialPhoto" accept="image/*" required class="sr-only" />
+          <div id="uploadPrompt">
+            <svg class="mx-auto w-9 h-9 text-slate-400" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+            </svg>
+            <p class="mt-2 text-sm font-medium text-slate-700">Click to upload or drag &amp; drop</p>
+            <p class="mt-1 text-xs text-slate-500">PNG, JPG, or WEBP (max 10 MB)</p>
+          </div>
+          <div id="photoPreviewWrap" class="hidden flex flex-col sm:flex-row items-center gap-4 text-left">
+            <img id="photoPreview" src="" alt="Uploaded preview" class="w-20 h-20 rounded-xl object-cover border border-slate-200 shrink-0" />
+            <div class="min-w-0 flex-1">
+              <p id="photoFileName" class="text-sm font-medium text-slate-900 truncate"></p>
+              <p id="photoFileSize" class="text-xs text-slate-500 mt-0.5"></p>
+            </div>
+            <button type="button" id="removePhotoBtn" class="px-3 py-1.5 text-xs font-medium text-red-600 bg-red-50 hover:bg-red-100 rounded-lg transition-colors shrink-0">
+              Remove
+            </button>
+          </div>
+        </div>
+        <p class="error-msg hidden mt-2 text-xs text-red-600 font-medium"></p>
+      </div>
+
+      <!-- Actions -->
+      <div class="pt-2 flex flex-col-reverse sm:flex-row items-center justify-between gap-3">
+        <button type="button" id="clearFormBtn" class="w-full sm:w-auto px-5 py-2.5 text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-200/70 rounded-xl transition-colors">
+          Clear form
+        </button>
+        <button type="submit" id="submitBtn" class="w-full sm:w-auto px-7 py-3 text-sm font-semibold text-white bg-blue-600 hover:bg-blue-700 active:bg-blue-800 disabled:opacity-60 disabled:cursor-not-allowed rounded-xl shadow-sm transition-colors">
+          Submit Registration
+        </button>
+      </div>
+    </form>
+  </main>
+
+  <!-- Thank You Modal -->
+  <div id="summaryModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-xl max-w-md w-full p-6 sm:p-8 text-center">
+      <div class="mx-auto w-14 h-14 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center">
+        <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+        </svg>
+      </div>
+      <h2 class="mt-4 text-xl font-bold text-slate-900">Thank You for Registering!</h2>
+      <p id="thankYouName" class="mt-2 text-sm text-slate-600 leading-relaxed">
+        Your response has been recorded successfully. We will use your details for official IDs, certificates, and board announcements.
+      </p>
+      <div class="mt-6 flex flex-col sm:flex-row items-center justify-center gap-2.5">
+        <button type="button" id="submitAnotherBtn" class="w-full sm:w-auto px-5 py-2.5 text-sm font-semibold text-white bg-blue-600 hover:bg-blue-700 rounded-xl transition-colors">
+          Submit Another Response
+        </button>
+        <button type="button" id="closeModalBtn" class="w-full sm:w-auto px-5 py-2.5 text-sm font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-xl transition-colors">
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="hidden fixed bottom-5 right-5 z-50 bg-slate-900 text-white text-xs font-medium px-4 py-2.5 rounded-xl shadow-lg"></div>
+
+  <script>
+    // Paste your deployed Google Apps Script Web App URL between the quotes below:
+    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzcoiWb7F1qOPc77wP9C4KDzkLlvxLP63iIspl8dnNbPEPyPQrAkb3DfFGpzXlKYuth/exec';
+
+    const form = document.getElementById('registrationForm');
+    const submitBtn = document.getElementById('submitBtn');
+    const progressText = document.getElementById('progressText');
+    const progressBar = document.getElementById('progressBar');
+    const dropZone = document.getElementById('dropZone');
+    const photoInput = document.getElementById('officialPhoto');
+    const uploadPrompt = document.getElementById('uploadPrompt');
+    const photoPreviewWrap = document.getElementById('photoPreviewWrap');
+    const photoPreview = document.getElementById('photoPreview');
+    const photoFileName = document.getElementById('photoFileName');
+    const photoFileSize = document.getElementById('photoFileSize');
+    const removePhotoBtn = document.getElementById('removePhotoBtn');
+    const clearFormBtn = document.getElementById('clearFormBtn');
+    const summaryModal = document.getElementById('summaryModal');
+    const thankYouName = document.getElementById('thankYouName');
+    const submitAnotherBtn = document.getElementById('submitAnotherBtn');
+    const closeModalBtn = document.getElementById('closeModalBtn');
+    const toast = document.getElementById('toast');
+
+    let selectedPhotoFile = null;
+    let selectedPhotoDataUrl = '';
+    let lastSubmittedData = null;
+
+    const requiredTextIds = [
+      'fullName', 'phone', 'personalEmail', 'universityEmail',
+      'university', 'faculty', 'department', 'universityId',
+      'positionCommittee', 'linkedinUrl', 'facebookUrl'
+    ];
+
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => toast.classList.add('hidden'), 2600);
+    }
+
+    function setFieldError(fieldName, message) {
+      const card = document.querySelector(`[data-field="${fieldName}"]`);
+      if (!card) return;
+      const errEl = card.querySelector('.error-msg');
+      if (message) {
+        card.classList.add('has-error');
+        errEl.textContent = message;
+        errEl.classList.remove('hidden');
+      } else {
+        card.classList.remove('has-error');
+        errEl.textContent = '';
+        errEl.classList.add('hidden');
+      }
+    }
+
+    function isValidEmail(val) {
+      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val);
+    }
+
+    function isValidUrl(val) {
+      try {
+        const u = new URL(val);
+        return u.protocol === 'http:' || u.protocol === 'https:';
+      } catch {
+        return false;
+      }
+    }
+
+    function updateProgress() {
+      let completed = 0;
+      const totalRequired = 14;
+
+      requiredTextIds.forEach(id => {
+        if (document.getElementById(id).value.trim() !== '') completed++;
+      });
+      if (document.querySelector('input[name="academicYear"]:checked')) completed++;
+      if (document.querySelector('input[name="tshirtSize"]:checked')) completed++;
+      if (selectedPhotoFile) completed++;
+
+      const pct = Math.round((completed / totalRequired) * 100);
+      progressText.textContent = `${completed} / ${totalRequired} required`;
+      progressBar.style.width = `${pct}%`;
+    }
+
+    function handlePhotoFile(file) {
+      if (!file) return;
+      if (!file.type.startsWith('image/')) {
+        setFieldError('officialPhoto', 'Please upload a valid image file (PNG, JPG, or WEBP).');
+        return;
+      }
+      if (file.size > 10 * 1024 * 1024) {
+        setFieldError('officialPhoto', 'Image size must be 10 MB or less.');
+        return;
+      }
+      selectedPhotoFile = file;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        selectedPhotoDataUrl = e.target.result;
+        photoPreview.src = selectedPhotoDataUrl;
+        photoFileName.textContent = file.name;
+        photoFileSize.textContent = `${(file.size / (1024 * 1024)).toFixed(2)} MB`;
+        uploadPrompt.classList.add('hidden');
+        photoPreviewWrap.classList.remove('hidden');
+        setFieldError('officialPhoto', '');
+        updateProgress();
+      };
+      reader.readAsDataURL(file);
+    }
+
+    dropZone.addEventListener('click', (e) => {
+      if (e.target.closest('#removePhotoBtn')) return;
+      photoInput.click();
+    });
+
+    dropZone.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      dropZone.classList.add('border-blue-500', 'bg-blue-50/40');
+    });
+
+    dropZone.addEventListener('dragleave', () => {
+      dropZone.classList.remove('border-blue-500', 'bg-blue-50/40');
+    });
+
+    dropZone.addEventListener('drop', (e) => {
+      e.preventDefault();
+      dropZone.classList.remove('border-blue-500', 'bg-blue-50/40');
+      if (e.dataTransfer.files.length > 0) {
+        handlePhotoFile(e.dataTransfer.files[0]);
+      }
+    });
+
+    photoInput.addEventListener('change', () => {
+      if (photoInput.files.length > 0) {
+        handlePhotoFile(photoInput.files[0]);
+      }
+    });
+
+    removePhotoBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      selectedPhotoFile = null;
+      selectedPhotoDataUrl = '';
+      photoInput.value = '';
+      photoPreview.src = '';
+      uploadPrompt.classList.remove('hidden');
+      photoPreviewWrap.classList.add('hidden');
+      updateProgress();
+    });
+
+    form.addEventListener('input', (e) => {
+      const card = e.target.closest('[data-field]');
+      if (card) setFieldError(card.dataset.field, '');
+      updateProgress();
+    });
+
+    form.addEventListener('change', (e) => {
+      const card = e.target.closest('[data-field]');
+      if (card) setFieldError(card.dataset.field, '');
+      updateProgress();
+    });
+
+    clearFormBtn.addEventListener('click', () => {
+      form.reset();
+      selectedPhotoFile = null;
+      selectedPhotoDataUrl = '';
+      photoPreview.src = '';
+      uploadPrompt.classList.remove('hidden');
+      photoPreviewWrap.classList.add('hidden');
+      document.querySelectorAll('[data-field]').forEach(c => setFieldError(c.dataset.field, ''));
+      updateProgress();
+      showToast('Form cleared.');
+    });
+
+    function validateForm() {
+      let firstInvalid = null;
+      const markInvalid = (field, msg) => {
+        setFieldError(field, msg);
+        if (!firstInvalid) {
+          firstInvalid = document.querySelector(`[data-field="${field}"]`);
+        }
+      };
+
+      const fullName = document.getElementById('fullName').value.trim();
+      const nameParts = fullName.split(/\s+/).filter(Boolean);
+      if (!fullName) {
+        markInvalid('fullName', 'Full name is required.');
+      } else if (!/^[A-Za-z\s'-]+$/.test(fullName)) {
+        markInvalid('fullName', 'Please enter your name in English letters only.');
+      } else if (nameParts.length < 3) {
+        markInvalid('fullName', 'Please enter at least 3 parts (First, Middle, Last).');
+      } else {
+        setFieldError('fullName', '');
+      }
+
+      const phone = document.getElementById('phone').value.trim();
+      if (!phone) {
+        markInvalid('phone', 'WhatsApp phone number is required.');
+      } else if (phone.replace(/\D/g, '').length < 10) {
+        markInvalid('phone', 'Please enter a valid phone number.');
+      } else {
+        setFieldError('phone', '');
+      }
+
+      const personalEmail = document.getElementById('personalEmail').value.trim();
+      if (!personalEmail || !isValidEmail(personalEmail)) {
+        markInvalid('personalEmail', 'Please enter a valid personal email address.');
+      } else {
+        setFieldError('personalEmail', '');
+      }
+
+      const universityEmail = document.getElementById('universityEmail').value.trim();
+      if (!universityEmail || !isValidEmail(universityEmail)) {
+        markInvalid('universityEmail', 'Please enter a valid university email address.');
+      } else {
+        setFieldError('universityEmail', '');
+      }
+
+      ['university', 'faculty', 'department', 'universityId', 'positionCommittee'].forEach(id => {
+        if (!document.getElementById(id).value.trim()) {
+          markInvalid(id, 'This field is required.');
+        } else {
+          setFieldError(id, '');
+        }
+      });
+
+      const academicYear = document.querySelector('input[name="academicYear"]:checked');
+      if (!academicYear) {
+        markInvalid('academicYear', 'Please select your academic year.');
+      } else {
+        setFieldError('academicYear', '');
+      }
+
+      const tshirtSize = document.querySelector('input[name="tshirtSize"]:checked');
+      if (!tshirtSize) {
+        markInvalid('tshirtSize', 'Please select your T-shirt size.');
+      } else {
+        setFieldError('tshirtSize', '');
+      }
+
+      const linkedinUrl = document.getElementById('linkedinUrl').value.trim();
+      if (!linkedinUrl || !isValidUrl(linkedinUrl)) {
+        markInvalid('linkedinUrl', 'Please enter a valid LinkedIn URL (starting with https://).');
+      } else {
+        setFieldError('linkedinUrl', '');
+      }
+
+      const facebookUrl = document.getElementById('facebookUrl').value.trim();
+      if (!facebookUrl || !isValidUrl(facebookUrl)) {
+        markInvalid('facebookUrl', 'Please enter a valid Facebook URL (starting with https://).');
+      } else {
+        setFieldError('facebookUrl', '');
+      }
+
+      const instagramUrl = document.getElementById('instagramUrl').value.trim();
+      if (instagramUrl && !isValidUrl(instagramUrl)) {
+        markInvalid('instagramUrl', 'Please enter a valid Instagram URL or leave it blank.');
+      } else {
+        setFieldError('instagramUrl', '');
+      }
+
+      if (!selectedPhotoFile) {
+        markInvalid('officialPhoto', 'Please upload your official photo.');
+      } else {
+        setFieldError('officialPhoto', '');
+      }
+
+      if (firstInvalid) {
+        firstInvalid.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return false;
+      }
+      return true;
+    }
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!validateForm()) return;
+
+      lastSubmittedData = {
+        fullName: document.getElementById('fullName').value.trim(),
+        phoneNumber: document.getElementById('phone').value.trim(),
+        personalEmail: document.getElementById('personalEmail').value.trim(),
+        universityEmail: document.getElementById('universityEmail').value.trim(),
+        university: document.getElementById('university').value.trim(),
+        faculty: document.getElementById('faculty').value.trim(),
+        departmentMajor: document.getElementById('department').value.trim(),
+        academicYear: document.querySelector('input[name="academicYear"]:checked').value,
+        universityId: document.getElementById('universityId').value.trim(),
+        positionCommittee: document.getElementById('positionCommittee').value.trim(),
+        tshirtSize: document.querySelector('input[name="tshirtSize"]:checked').value,
+        linkedinUrl: document.getElementById('linkedinUrl').value.trim(),
+        facebookUrl: document.getElementById('facebookUrl').value.trim(),
+        instagramUrl: document.getElementById('instagramUrl').value.trim() || 'Not provided',
+        officialPhotoFileName: selectedPhotoFile.name
+      };
+
+      if (APPS_SCRIPT_URL.trim() !== '') {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Submitting...';
+        try {
+          const payload = {
+            ...lastSubmittedData,
+            photoBase64: selectedPhotoDataUrl.split(',')[1] || '',
+            photoMimeType: selectedPhotoFile ? selectedPhotoFile.type : 'image/jpeg'
+          };
+          await fetch(APPS_SCRIPT_URL.trim(), {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(payload)
+          });
+        } catch (err) {
+          showToast('Something went wrong while sending. Please try again.');
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Submit Registration';
+          return;
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Submit Registration';
+        }
+      }
+
+      thankYouName.textContent = `Thank you, ${lastSubmittedData.fullName}! Your registration has been recorded successfully. We will use your details for official IDs, certificates, and board announcements.`;
+      summaryModal.classList.remove('hidden');
+    });
+
+    submitAnotherBtn.addEventListener('click', () => {
+      form.reset();
+      selectedPhotoFile = null;
+      selectedPhotoDataUrl = '';
+      photoPreview.src = '';
+      uploadPrompt.classList.remove('hidden');
+      photoPreviewWrap.classList.add('hidden');
+      document.querySelectorAll('[data-field]').forEach(c => setFieldError(c.dataset.field, ''));
+      updateProgress();
+      summaryModal.classList.add('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    closeModalBtn.addEventListener('click', () => {
+      summaryModal.classList.add('hidden');
+    });
+
+    summaryModal.addEventListener('click', (e) => {
+      if (e.target === summaryModal) summaryModal.classList.add('hidden');
+    });
+
+    updateProgress();
+  </script>
+</body>
+</html>
